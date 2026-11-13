@@ -162,7 +162,7 @@ Use semantic color tokens in project CSS. The raw ramps exist to build them, not
 
 | Token | Use |
 | --- | --- |
-| `--color-bg` | Page background, a warm paper tone |
+| `--color-bg` | Page background, a light neutral gray |
 | `--color-bg-raised` | Cards, form controls, secondary buttons, dialogs |
 | `--color-bg-subtle` | Sunken surfaces: sidebars, code blocks, empty states |
 | `--color-bg-muted` | Hover and selected backgrounds, inline code |
