@@ -8,7 +8,7 @@ This project uses [henry.css](https://github.com/henrypoydar/henry.css), a class
 2. **Use a class or custom element only when this file lists one.** Don't invent new ones in markup to restyle an element.
 3. **Use tokens, never raw values.** Colors, spacing, type sizes, radii, and shadows all come from the custom properties listed below. No hex codes, no pixel spacing.
 4. **Tone before lines.** Separate things with a background shift or whitespace before reaching for a border. A surface gets a border or a background shift, never both, and never a box inside another box.
-5. **Ink for actions, accent for meaning.** Buttons are near-black. The accent color is reserved for links, focus, selection, and checked controls. Don't use it for decoration.
+5. **Ink for actions, accent for meaning.** Buttons are near-black. The accent color is reserved for links, focus, selection, checked controls, and the brand name in the page header. Don't use it for decoration.
 6. **Override in your own CSS, outside any layer.** henry.css lives in cascade layers, so any unlayered rule in your stylesheet wins without a specificity fight. Don't edit henry.css in place.
 
 ## Install
@@ -174,7 +174,7 @@ Use semantic color tokens in project CSS. The raw ramps exist to build them, not
 | `--color-pattern` | Faint neutral marks in background patterns |
 | `--color-border` | Hairlines: page header and footer, table rows, dividers. Translucent ink, so it works on any surface. |
 | `--color-border-strong` | Form control borders. Also translucent ink. |
-| `--color-accent` | Links, focus, checked controls |
+| `--color-accent` | Links, focus, checked controls, the header brand name |
 | `--color-accent-subtle` | Accent tint behind selection |
 | `--color-success`, `--color-warning`, `--color-danger` | Status fills |
 | `--color-*-subtle` and `--color-*-fg` | Status tint and its text, as used by badges |
@@ -216,7 +216,7 @@ The system targets phones, tablets, laptops, and desktop monitors.
 - Don't add borders to cards or to things inside a card, and don't put cards inside cards.
 - Use cards sparingly for plain text, like a feature list. Most of the time a `.grid` of headings and paragraphs is enough. Save cards for a few short items you want to stand apart, like numbered steps.
 - Don't add vertical rules or an outer frame to tables.
-- Don't use the accent color for backgrounds, headings, or decoration.
+- Don't use the accent color for backgrounds, headings, or decoration. The brand name in the page header is the one exception, and the stylesheet colors it for you.
 - Don't make buttons blue. Primary is ink, and most app actions are `.secondary`.
 - Don't use bold (700) for headings. They're 650.
 - Don't add utility classes for spacing or color. Write a small unlayered rule with tokens instead.
