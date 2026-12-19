@@ -22,7 +22,7 @@ Link the stylesheet in every page's `<head>`, after the viewport meta:
 
 That URL serves the newest release. To avoid surprise restyles in a shipped app, pin an exact release, like `@v1.0.0` in place of `@latest`, or copy `henry.css` into the project.
 
-Text uses the system font stack, so the stylesheet loads no web fonts. Set `--font-sans` to use your own. Dark mode follows the operating system. Set `data-theme="light"` or `data-theme="dark"` on `<html>` to force one.
+Text uses San Francisco on Apple devices and Inter everywhere else. The stylesheet loads Inter from a `fonts/` directory next to it, and only on devices without San Francisco. The jsDelivr link includes that directory. If you copy `henry.css` into your project, copy `fonts/inter.woff2` and `fonts/inter-italic.woff2` next to it, or text falls back to the platform font. Set `--font-sans` to use your own font. Dark mode follows the operating system. Set `data-theme="light"` or `data-theme="dark"` on `<html>` to force one.
 
 ## Page structure
 
