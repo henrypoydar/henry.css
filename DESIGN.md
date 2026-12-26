@@ -1,55 +1,52 @@
-# Design system: henry.css
+# henry.css
 
-This project uses [henry.css](https://github.com/henrypoydar/henry.css), a classless stylesheet. Read this file before you write markup or CSS. The [reference site](https://css.henrypoydar.com/) shows every element, component, and layout.
+Read this guide before writing HTML or CSS. See the [reference](https://css.henrypoydar.com/reference/) for examples and [GitHub](https://github.com/henrypoydar/henry.css) for the source.
 
 ## The rules
 
-1. **Write semantic HTML first.** Most things need no class. Pick the element that means what you're building, and the stylesheet styles it.
-2. **Use a class or custom element only when this file lists one.** Don't invent new ones in markup to restyle an element.
-3. **Use tokens, never raw values.** Colors, spacing, type sizes, radii, and shadows all come from the custom properties listed below. No hex codes, no pixel spacing.
-4. **Tone before lines.** Separate things with a background shift or whitespace before reaching for a border. A surface gets a border or a background shift, never both, and never a box inside another box.
-5. **Ink for actions, accent for meaning.** Buttons are near-black. The accent color is reserved for links, focus, selection, checked controls, and the brand name in the page header. Don't use it for decoration.
-6. **Override in your own CSS, outside any layer.** henry.css lives in cascade layers, so any unlayered rule in your stylesheet wins without a specificity fight. Don't edit henry.css in place.
+1. Start with semantic HTML. Use only the classes and custom elements listed here.
+2. Use tokens for color, spacing, type, radii, and shadows. Skip one-off utility classes.
+3. Separate content with whitespace or a change in tone. Avoid nested boxes and borders on contrasting surfaces.
+4. Reserve the accent for links, focus, selection, checked controls, and the header brand.
+5. Write overrides in your own unlayered CSS. Leave `henry.css` intact.
 
 ## Install
 
-Link the stylesheet in every page's `<head>`, after the viewport meta:
+Add these tags to `<head>`.
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/henrypoydar/henry.css@latest/henry.css">
 ```
 
-That URL serves the newest release. To avoid surprise restyles in a shipped app, pin an exact release, like `@v1.0.0` in place of `@latest`, or copy `henry.css` into the project.
+Replace `@latest` with an exact tag to pin a release. To self-host, put `inter.woff2` and `inter-italic.woff2` in a `fonts/` directory next to `henry.css`.
 
-Text uses Inter on every platform. The stylesheet loads it from a `fonts/` directory next to it, about 80 KB, plus an italic file that loads only when a page has italic text. The jsDelivr link includes that directory. If you copy `henry.css` into your project, copy `fonts/inter.woff2` and `fonts/inter-italic.woff2` next to it, or text falls back to the platform font. For pages that show Inter immediately, you can preload the upright file before the stylesheet. Use the same URL that the stylesheet resolves, including the version. Keep `crossorigin` even when you host the font yourself.
+Italic loads only when used. To start the upright download (105 KB) sooner, preload it before the stylesheet. Match the font URL and version exactly. Keep `crossorigin` even for local fonts.
 
 ```html
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/henrypoydar/henry.css@latest/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 ```
 
-Set `--font-sans` to use your own font. Dark mode follows the operating system. Set `data-theme="light"` or `data-theme="dark"` on `<html>` to force one.
+The theme follows the OS. Override it with `data-theme="light"` or `data-theme="dark"` on `<html>`.
 
 ## Page structure
 
-The stylesheet lays out direct children of `<body>` by landmark. No classes needed.
+Use landmarks as direct children of `<body>`.
 
 ```html
 <body>
-  <header>…</header>   <!-- top bar: brand name on the left, nav on the right -->
+  <header>…</header>   <!-- brand on the left, nav on the right -->
   <aside>…</aside>     <!-- optional sidebar -->
   <main>…</main>
   <footer>…</footer>
 </body>
 ```
 
-- **Header, main, footer** is a page.
-- **Add an `aside`** and it becomes an app shell. On phones the aside is a strip of links under the header that scrolls sideways. On tablets it's a compact sidebar beside the content, and on laptops and desktops it's full width. From tablet up, the sidebar nav stays pinned while the page scrolls.
-- **Wrap `main` content in `.container`** for a centered max width, or `.container.narrow` for forms and reading.
+Add `<aside>` for a sidebar. Its navigation stays pinned from tablet width up.
 
 ## Optional mobile menu
 
-For a layout with many destinations, add a `<details>` directly inside the page header, with a `<summary>` and a direct child `<nav>`. Put the Phosphor list icon in the summary and wrap the word “Menu” in `.visually-hidden`, so the button shows only the icon but screen readers still announce it.
+Below 48rem, this disclosure replaces the header nav and sidebar. Include all destinations, including account and help links. Keep `aria-current` in sync across menus. Use the Phosphor list icon and a hidden label.
 
 ```html
 <header>
@@ -68,13 +65,9 @@ For a layout with many destinations, add a `<details>` directly inside the page 
 <aside><nav aria-label="Main">…</nav></aside>
 ```
 
-Below 48rem, the disclosure replaces the header's direct child navigation and the page's direct child sidebar. Opening it displays vertical links in normal flow, above the page content. Include all main destinations, account links, and help links in the mobile navigation. Keep repeated destinations and current-page markers synchronized with the desktop navigation.
-
-At 48rem and above, the disclosure is hidden, and the header navigation and sidebar return. The disclosure keeps its open state when you resize. Native keyboard controls and expanded-state announcements work without JavaScript. Navigation without this markup retains its existing behavior.
+The menu opens above the content in normal flow. Native `<details>` handles keyboard input and announces its state. At 48rem, the regular navigation returns and the disclosure hides, retaining its state.
 
 ## Elements as components
-
-Reach for these before anything else.
 
 | You want | Write |
 | --- | --- |
@@ -98,11 +91,11 @@ Reach for these before anything else.
 
 ## Custom elements
 
-Three things HTML has no element for. They're unregistered custom elements: valid HTML, no JavaScript, no registration. The stylesheet styles them like any other tag. Use an element for a thing that stands alone, and a class for a modifier.
+These elements need no registration or JavaScript.
 
 | You want | Write |
 | --- | --- |
-| Card | `<ui-card>` with optional `<header>` and `<footer>`. A raised surface, lighter than the page, with no border or shadow. |
+| Card | `<ui-card>` with optional `<header>` and `<footer>`. Raised, without a border or shadow. |
 | Toast | `<ui-toast role="status">` fixed to the bottom-right corner |
 | Empty state | `<ui-empty>` with a heading, a sentence, and an optional button |
 
@@ -114,63 +107,66 @@ Three things HTML has no element for. They're unregistered custom elements: vali
 </ui-card>
 ```
 
-Don't use `<article>` for a card. It has no card styling, and it's reserved for content that stands on its own, like a post.
+Reserve `<article>` for standalone content such as posts. Use cards sparingly. Avoid nested cards and borders inside cards. For feature lists, try a `.grid` of headings and paragraphs.
 
 ## Classes
 
-These are all of them.
+### Buttons
 
-**Buttons.** Add to `<button>` or `<a role="button">`.
+Use `<button>` or `<a role="button">`. Primary buttons use ink. Use `.secondary` for most app actions.
 
-- `.secondary` is outlined, for most actions in an app.
-- `.ghost` has no background, for low-emphasis and icon-only actions.
-- `.danger` is red, for destructive actions only.
-- `.small` is the compact size. It combines with the others.
+| Class | Use |
+| --- | --- |
+| `.secondary` | Outlined action |
+| `.ghost` | Low-emphasis or icon-only action |
+| `.danger` | Destructive action |
+| `.small` | Compact size, combinable with any variant |
 
-**Components.**
+### Badges and tabs
 
-- `.badge` is an inline status label. Add `.success`, `.warning`, or `.danger` for meaning.
-- `.tabs` goes on a `<nav>`. Mark the current link with `aria-current`.
+- Use `.badge` for status. Add `.success`, `.warning`, or `.danger` as needed.
+- Put `.tabs` on `<nav>` and `aria-current="page"` on the active link.
 
-**Layout.** These respond to available space, not the viewport.
+### Layout
 
-- `.container` sets a centered max width. `.container.narrow` is reading width.
-- `.grid` makes columns that wrap on their own. Set `--min` to change the minimum column width, and `--gap` to change spacing.
-- `.stack` spaces children vertically. Set `--gap`.
-- `.cluster` lays children inline and wraps them. Set `--gap`. Add `.between` to push the ends apart.
-- `.visually-hidden` hides content from sight but not from screen readers.
+| Class | Behavior |
+| --- | --- |
+| `.container` | Centers content. Add `.narrow` for forms or reading. |
+| `.grid` | Fits as many columns as space allows. Set `--min` for column width (default 16rem). |
+| `.stack` | Spaces children vertically. |
+| `.cluster` | Wraps children inline. Add `.between` to push the ends apart. |
+| `.visually-hidden` | Keeps hidden text available to screen readers. |
 
-**Background patterns.** Add `.pattern-dots`, `.pattern-grid`, or `.pattern-diagonal` to a page, section, or empty state. Use one pattern per surface. These utilities replace the background image and preserve the background color and content opacity. They follow light and dark mode. Use them sparingly on quiet surfaces, without adding a border.
+Set `--gap` on grids, stacks, and clusters to adjust spacing.
+
+### Background patterns
+
+Use one pattern per borderless surface, such as a `<section>` with `.pattern-dots`, `.pattern-grid`, or `.pattern-diagonal`. Patterns replace the background image and preserve content opacity. Use `background-color` to change the surface color without clearing the pattern.
 
 ```html
-<section class="pattern-dots">…</section>
-<ui-empty class="pattern-grid">…</ui-empty>
+<ui-empty class="pattern-grid" style="--pattern-size: var(--space-6)">…</ui-empty>
 ```
-
-Set `--pattern-size` on the patterned element to change the repeat spacing. For example, `style="--pattern-size: var(--space-6)"` makes a more open pattern. Use `background-color`, rather than the `background` shorthand, to change the surface color without clearing the pattern.
 
 ## Icons
 
-Use [Phosphor](https://phosphoricons.com/), regular weight. Paste the SVG inline and add `aria-hidden="true"`. Icons take the size and color of the surrounding text.
+Paste regular [Phosphor](https://phosphoricons.com/) SVGs inline with `aria-hidden="true"`. They inherit text size and color. Give icon-only controls an `aria-label`.
 
 ```html
 <button type="button"><svg aria-hidden="true" viewBox="0 0 256 256">…</svg> New invoice</button>
 <button type="button" class="ghost" aria-label="Delete"><svg aria-hidden="true" viewBox="0 0 256 256">…</svg></button>
 ```
 
-Label the button or link, not the icon. An icon-only button needs an `aria-label`.
-
 ## Tokens
 
-Use semantic color tokens in project CSS. The raw ramps exist to build them, not to use directly.
+### Color
 
-**Color.**
+Use semantic colors instead of raw ramps. They adapt to dark mode. Keep tables free of outer borders and vertical rules.
 
 | Token | Use |
 | --- | --- |
-| `--color-bg` | Page background, neutral gray at 96.5% OKLCH lightness in light mode |
+| `--color-bg` | Page background (96.5% neutral gray in light mode) |
 | `--color-bg-raised` | Cards, form controls, secondary buttons, dialogs |
-| `--color-bg-subtle` | Sunken surfaces: sidebars, code blocks, empty states |
+| `--color-bg-subtle` | Sidebars, code blocks, empty states |
 | `--color-bg-muted` | Hover and selected backgrounds, inline code |
 | `--color-bg-emphasis` | Primary buttons, toasts |
 | `--color-fg` | Body text |
@@ -178,52 +174,52 @@ Use semantic color tokens in project CSS. The raw ramps exist to build them, not
 | `--color-fg-subtle` | Placeholders, captions, icons in nav |
 | `--color-fg-on-emphasis` | Text on emphasis backgrounds |
 | `--color-pattern` | Faint neutral marks in background patterns |
-| `--color-border` | Hairlines: page header and footer, table rows, dividers. Translucent ink, so it works on any surface. |
-| `--color-border-strong` | Form control borders. Also translucent ink. |
+| `--color-border` | Header, footer, table rows, and dividers |
+| `--color-border-strong` | Form controls |
 | `--color-accent` | Links, focus, checked controls, the header brand name |
 | `--color-accent-subtle` | Accent tint behind selection |
 | `--color-success`, `--color-warning`, `--color-danger` | Status fills |
 | `--color-*-subtle` and `--color-*-fg` | Status tint and its text, as used by badges |
 
-Every color token flips automatically in dark mode.
+### Type
 
-**Type.** `--font-sans` and `--font-mono`. Sizes are `--text-xs`, `--text-sm`, `--text-md`, `--text-lg`, `--text-xl`, `--text-2xl`, and `--text-3xl`. The two largest are fluid. Weights are `--weight-normal` (400), `--weight-medium` (500), `--weight-semibold` (600), `--weight-heading` (650), and `--weight-brand` (850). The brand weight is for a product name, like the title in the page header. The body sets `font-kerning: normal`. Inter tightens its spacing as type grows. The tracking tokens are `--tracking-xs` (`normal`), `--tracking-sm` (`-0.006em`), `--tracking-md` (`-0.008em`, body), `--tracking-lg` (`-0.009em`), `--tracking-xl` (`-0.012em`), `--tracking-2xl` (`-0.012em`), and `--tracking-3xl` (`-0.012em`). Headings use the token for their size. When you set your own `font-size` to a size token, set `letter-spacing` to the matching tracking token. `--tracking-caps` (`0.04em`) opens up uppercase labels. `--tracking-tight` remains as an alias for `--tracking-3xl`. Don't set `font-variation-settings` for optical size, because the browser picks it from the font size. Tables use tabular figures. For aligned numbers elsewhere, set `font-variant-numeric: tabular-nums`. Code is set at 0.
+Set `--font-sans` to replace Inter and `--font-mono` for code. Leave optical sizing automatic. The body sets `font-kerning: normal`. Pair each `font-size` with its matching `letter-spacing`.
 
-**Spacing.** A 4px grid: `--space-1`, `-2`, `-3`, `-4`, `-5`, `-6`, `-8`, `-10`, `-12`, and `-16`. `--space-4` and `--space-6` do most of the work. `--gutter` is the fluid page edge.
+| Size | Default | Tracking | Value |
+| --- | --- | --- | --- |
+| `--text-xs` | 0.75rem | `--tracking-xs` | `normal` |
+| `--text-sm` | 0.875rem | `--tracking-sm` | -0.006em |
+| `--text-md` | 1rem (body) | `--tracking-md` | -0.008em |
+| `--text-lg` | 1.125rem | `--tracking-lg` | -0.009em |
+| `--text-xl` | 1.25rem | `--tracking-xl` | -0.012em |
+| `--text-2xl` | 1.5–1.875rem | `--tracking-2xl` | -0.012em |
+| `--text-3xl` | 1.875–2.75rem | `--tracking-3xl` | -0.012em |
 
-**Patterns.** `--pattern-size` defaults to `--space-2` (8px). It sets dot and grid spacing, or the perpendicular distance between diagonal lines. `--pattern-stroke` defaults to 1px and sets the dot radius or line thickness. `--color-pattern` is black at 4.5% opacity in light mode and white at 6% in dark mode. Override these tokens on the patterned element when needed.
+The largest two sizes scale fluidly. `--tracking-tight` aliases `--tracking-3xl`. Use `--tracking-caps` (0.04em) for uppercase labels and zero tracking for code. Tables use `font-variant-numeric: tabular-nums` to align numbers.
 
-**Radius.** `--radius-sm` (4px, badges), `--radius-md` (6px, controls), `--radius-lg` (8px, cards), `--radius-xl` (12px, dialogs), `--radius-full`.
+- **Weight** — `--weight-normal` (400), `--weight-medium` (500), `--weight-semibold` (600), `--weight-heading` (650), and `--weight-brand` (850, header title).
+- **Line height** — `--leading-tight` (1.15), `--leading-snug` (1.3), and `--leading-normal` (1.5).
 
-**Shadow.** `--shadow-sm`, `--shadow-md`, `--shadow-lg`. Only things that float get a shadow: menus, dialogs, and toasts.
+### Spacing and surfaces
 
-**Layout.** `--container-max` (72rem, 80rem on desktop monitors), `--container-narrow` (40rem), `--sidebar-width` (16rem), `--sidebar-width-compact` (13rem, tablets).
+- **Spacing** — Use `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-5`, `--space-6`, `--space-8`, `--space-10`, `--space-12`, or `--space-16` on a 4px grid. Start with `--space-4` or `--space-6`. Use `--gutter` at page edges.
+- **Patterns** — `--pattern-size` sets repeat spacing (default `--space-2`). `--pattern-stroke` sets dot radius or line thickness (1px). `--color-pattern` uses black at 5.75% opacity in light mode and white at 7.5% in dark mode.
+- **Corners** — Use `--radius-sm` (4px, badges), `--radius-md` (6px, controls), `--radius-lg` (8px, cards), `--radius-xl` (12px, dialogs), or `--radius-full`.
+- **Shadows** — Reserve `--shadow-sm`, `--shadow-md`, and `--shadow-lg` for floating menus, dialogs, and toasts.
 
 ## Responsiveness
 
-The system targets phones, tablets, laptops, and desktop monitors.
+`--container-max` starts at 72rem. `--container-narrow` stays at 40rem.
 
-| Tier | Width | What changes |
+| Tier | Width | Behavior |
 | --- | --- | --- |
-| Phone | below 48rem (768px) | Sidebar becomes a scrolling link strip. Grids collapse to one column. |
-| Tablet | 48rem (768px) | Compact 13rem sidebar beside the content. |
-| Laptop | 64rem (1024px) | Full 16rem sidebar. |
-| Desktop | 90rem (1440px) | Wider container and page gutters. |
+| Phone | Below 48rem | Sidebar links scroll horizontally unless you add the mobile menu. |
+| Tablet | 48rem | `--sidebar-width-compact` (13rem) |
+| Laptop | 64rem | `--sidebar-width` (16rem) |
+| Desktop | 90rem | `--container-max` grows to 80rem. Gutters widen. |
 
-- **Everything is fluid first.** Controls fill their container, media never overflows, and large type scales with `clamp()`.
-- **Match the tiers with literal values.** Custom properties don't work in media queries, so write `@media (min-width: 48rem)`, `64rem`, or `90rem`. Don't add other breakpoints.
-- **Touch is separate from width.** On a coarse pointer, buttons and nav links grow to 44px targets and checkboxes get bigger, at any screen size. Use `@media (pointer: coarse)` for your own touch adjustments, not a width query.
-- **Prefer intrinsic layout** with `.grid` and `.cluster` over new media queries.
-- **Use container queries** when a component in your project must rearrange itself. Check its own width, not the viewport's.
-- **Check every page at phone width.** There should be no horizontal scroll.
+Prefer `.grid` and `.cluster`. Use container queries for components. For viewport queries, use only the three literal breakpoints, as in `@media (min-width: 48rem)`.
 
-## Don't
+Use `@media (pointer: coarse)` for touch adjustments at any width. Standard buttons and nav links get a 2.75rem minimum height. Checkboxes and radios grow too.
 
-- Don't add borders to cards or to things inside a card, and don't put cards inside cards.
-- Use cards sparingly for plain text, like a feature list. Most of the time a `.grid` of headings and paragraphs is enough. Save cards for a few short items you want to stand apart, like numbered steps.
-- Don't add vertical rules or an outer frame to tables.
-- Don't use the accent color for backgrounds, headings, or decoration. The brand name in the page header is the one exception, and the stylesheet colors it for you.
-- Don't make buttons blue. Primary is ink, and most app actions are `.secondary`.
-- Don't use bold (700) for headings. They're 650.
-- Don't add utility classes for spacing or color. Write a small unlayered rule with tokens instead.
-- Don't use an icon font or another icon set.
+Check every page at phone width for horizontal overflow.
