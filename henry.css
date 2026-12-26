@@ -91,6 +91,9 @@
     --sidebar-width-compact: 13rem;
     --gutter: clamp(var(--space-4), 4vw, var(--space-8));
 
+    /* Every color is OKLCH. White sits outside the ramp, for text and knobs on saturated fills. */
+    --white: oklch(100% 0 0);
+
     /* Gray ramp */
     --gray-50:  oklch(98.2% 0 0);
     --gray-100: oklch(96.5% 0 0);
@@ -139,7 +142,7 @@
     --color-fg: var(--gray-950);
     --color-fg-muted: var(--gray-600);
     --color-fg-subtle: var(--gray-500);
-    --color-fg-on-emphasis: white;
+    --color-fg-on-emphasis: var(--white);
 
     --color-border: oklch(17.5% 0 0 / 0.14);
     --color-border-strong: oklch(17.5% 0 0 / 0.3);
@@ -148,7 +151,7 @@
     --color-accent-hover: var(--accent-600);
     --color-accent-active: var(--accent-700);
     --color-accent-subtle: var(--accent-100);
-    --color-accent-fg: white;
+    --color-accent-fg: var(--white);
 
     --color-success: var(--success-500);
     --color-success-subtle: var(--success-100);
@@ -649,7 +652,7 @@
     inset: 2px auto 2px 2px;
     width: calc(1.25rem - 4px);
     border-radius: var(--radius-full);
-    background: white;
+    background: var(--white);
     box-shadow: var(--shadow-sm);
     transition: translate var(--duration-fast) var(--ease);
   }
@@ -882,7 +885,7 @@
   :is(button, [role="button"]).ghost:hover { color: var(--color-fg); background: var(--color-bg-muted); }
 
   :is(button, [role="button"], input[type="submit"]).danger {
-    color: white;
+    color: var(--white);
     background: var(--color-danger);
   }
   :is(button, [role="button"]).danger:hover { background: var(--danger-700); }

@@ -160,7 +160,7 @@ Paste regular [Phosphor](https://phosphoricons.com/) SVGs inline with `aria-hidd
 
 ### Color
 
-Use semantic colors instead of raw ramps. They adapt to dark mode. Keep tables free of outer borders and vertical rules.
+Use semantic colors instead of raw ramps. They adapt to dark mode. Every color in the system is OKLCH, so write your own colors in OKLCH too. Keep tables free of outer borders and vertical rules.
 
 | Token | Use |
 | --- | --- |

@@ -46,7 +46,7 @@ Kerning stays on at every size. Form controls inherit letter spacing, tables ali
 
 ### Color and spacing
 
-Eleven neutral grays separate surfaces. In light mode, the page sits at 96.5% OKLCH lightness and raised surfaces at 98.2%. Sidebars, code blocks, and empty states sit a shade darker than the page.
+Every color is defined in OKLCH, so lightness steps are even and the ramps are easy to tune. Eleven neutral grays separate surfaces. In light mode, the page sits at 96.5% OKLCH lightness and raised surfaces at 98.2%. Sidebars, code blocks, and empty states sit a shade darker than the page.
 
 Use tone or whitespace before adding a hairline. Tables use horizontal rules only. Keep patterns faint and borderless. Reserve shadows for floating menus, dialogs, and toasts.
 
