@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Henry · Variables</title>
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../henry.css">
   <style>
     /* Wordmark: Henry's Hand SemiBold, by Henry Poydar, OFL 1.1. Subset to the letters in "henry.css". Site chrome only. */
@@ -13,7 +14,7 @@
     /* Specimen chrome only. Nothing here belongs in henry.css. */
     main { max-width: var(--container-max); margin-inline: auto; width: 100%; }
     section { margin-block-end: var(--space-16); }
-    h2 { font-size: var(--text-xs); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-block: 0 var(--space-6); }
+    h2 { font-size: var(--text-xs); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: var(--tracking-caps); font-feature-settings: "case"; margin-block: 0 var(--space-6); }
     .label { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0; color: var(--color-fg-subtle); }
 
     .type > div { display: grid; gap: var(--space-2) var(--space-4); align-items: baseline; padding-block: var(--space-4); border-block-end: 1px solid var(--color-border); }
@@ -62,14 +63,15 @@
   <section class="type">
     <h2>Type scale</h2>
     <div><span class="label">brand · 850</span><p style="font-size:var(--text-xl);font-weight:var(--weight-brand);line-height:var(--leading-snug);color:var(--color-accent)">Acme</p></div>
-    <div><span class="label">3xl · 650 · −0.022</span><p style="font-size:var(--text-3xl);font-weight:var(--weight-heading);letter-spacing:var(--tracking-3xl);line-height:var(--leading-tight)">The quick brown fox jumps over the lazy dog</p></div>
-    <div><span class="label">2xl · 650 · −0.02</span><p style="font-size:var(--text-2xl);font-weight:var(--weight-heading);letter-spacing:var(--tracking-2xl);line-height:var(--leading-tight)">The quick brown fox jumps over the lazy dog</p></div>
-    <div><span class="label">xl · 650 · −0.017</span><p style="font-size:var(--text-xl);font-weight:var(--weight-heading);letter-spacing:var(--tracking-xl);line-height:var(--leading-snug)">The quick brown fox jumps over the lazy dog</p></div>
-    <div><span class="label">lg · 500 · −0.014</span><p style="font-size:var(--text-lg);font-weight:var(--weight-medium);letter-spacing:var(--tracking-lg);line-height:var(--leading-snug)">The quick brown fox jumps over the lazy dog</p></div>
-    <div><span class="label">md · 400 · −0.011</span><p>The quick brown fox jumps over the lazy dog. Body text sits at 16px with a line height of 1.5, which is where most reading happens, so it gets the most room.</p></div>
-    <div><span class="label">sm · 400</span><p style="font-size:var(--text-sm)">The quick brown fox jumps over the lazy dog. Secondary text, table cells, and form help.</p></div>
-    <div><span class="label">xs · 400</span><p style="font-size:var(--text-xs)">The quick brown fox jumps over the lazy dog. Labels and captions only.</p></div>
-    <div><span class="label">mono</span><p style="font-family:var(--font-mono);font-size:var(--text-sm)">const fox = jump(over.lazyDog) // 0123456789</p></div>
+    <div><span class="label">3xl · 650 · −0.012</span><p style="font-size:var(--text-3xl);font-weight:var(--weight-heading);letter-spacing:var(--tracking-3xl);line-height:var(--leading-tight)">The quick brown fox jumps over the lazy dog</p></div>
+    <div><span class="label">2xl · 650 · −0.012</span><p style="font-size:var(--text-2xl);font-weight:var(--weight-heading);letter-spacing:var(--tracking-2xl);line-height:var(--leading-tight)">The quick brown fox jumps over the lazy dog</p></div>
+    <div><span class="label">xl · 650 · −0.012</span><p style="font-size:var(--text-xl);font-weight:var(--weight-heading);letter-spacing:var(--tracking-xl);line-height:var(--leading-snug)">The quick brown fox jumps over the lazy dog</p></div>
+    <div><span class="label">lg · 500 · −0.009</span><p style="font-size:var(--text-lg);font-weight:var(--weight-medium);letter-spacing:var(--tracking-lg);line-height:var(--leading-snug)">The quick brown fox jumps over the lazy dog</p></div>
+    <div><span class="label">md · 400 · −0.008</span><p>The quick brown fox jumps over the lazy dog. Body text sits at 16px with a line height of 1.5, which is where most reading happens, so it gets the most room.</p></div>
+    <div><span class="label">sm · 400 · −0.006</span><p style="font-size:var(--text-sm);letter-spacing:var(--tracking-sm)">The quick brown fox jumps over the lazy dog. Secondary text, table cells, and form help.</p></div>
+    <div><span class="label">xs · 400 · normal</span><p style="font-size:var(--text-xs);letter-spacing:var(--tracking-xs)">The quick brown fox jumps over the lazy dog. Labels and captions only.</p></div>
+    <div><span class="label">Kerning</span><p>AV · To · Wa · Type · Water · Valley</p></div>
+    <div><span class="label">mono</span><p style="font-family:var(--font-mono);font-size:var(--text-sm);letter-spacing:0">const fox = jump(over.lazyDog) // 0123456789</p></div>
   </section>
 
   <section>

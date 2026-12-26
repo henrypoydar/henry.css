@@ -10,7 +10,7 @@ This repo is henry.css, a classless design system. It has no build step, no pack
 - `index.html` at the root is the intro page. Keep it in step with the intro in `README.md`.
 - `reference/` holds the reference pages: variables, elements, components, and layouts.
 - `fonts/` holds two sets of font files, each with its OFL license.
-  - `inter.woff2` and `inter-italic.woff2` are part of the product. `henry.css` loads them by relative URL as the fallback where San Francisco is missing, so they must stay next to it. They're Inter's variable fonts, subset to Latin with `pyftsubset`, with the optical-size axis pinned to 14.
+  - `inter.woff2` and `inter-italic.woff2` are part of the product. `henry.css` loads them by relative URL as the base font on every platform, so they must stay next to it. They're `InterVariable.ttf` and `InterVariable-Italic.ttf` from the rsms/inter 4.1 release, not Google Fonts. To rebuild them, limit the weight axis with `fonttools varLib.instancer <file> wght=400:900`, then subset with `pyftsubset --unicodes=<the unicode-range in henry.css> --layout-features='*' --flavor=woff2`. Keep the optical-size axis, because the tracking tokens assume it.
   - `henrys-hand-wordmark.woff2` is the site's wordmark font, Henry's Hand SemiBold subset to the letters in "henry.css". It's site chrome only, never part of `henry.css`. If the wordmark text changes, re-subset from the `henrypoydar/henrys-hand` repo.
 - `bin/snap` renders a page with headless Chrome at phone, tablet, laptop, desktop, and dark.
 - `README.md` explains the project and records design decisions.
