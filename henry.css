@@ -486,6 +486,38 @@
   figcaption { margin-block-start: var(--space-2); font-size: var(--text-sm); color: var(--color-fg-muted); }
   img, video { border-radius: var(--radius-lg); }
 
+  /* Feed: a scrolling list of photo posts. Each article holds a header, a figure, and a footer of actions. */
+  [role="feed"] > article + article { margin-block-start: var(--space-12); }
+  [role="feed"] > article > header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-end: var(--space-3);
+  }
+  [role="feed"] > article > header > img {
+    width: var(--space-10);
+    height: var(--space-10);
+    object-fit: cover;
+    border-radius: var(--radius-full);
+  }
+  [role="feed"] > article > header > hgroup { flex: 1; min-width: 0; margin: 0; }
+  [role="feed"] > article > header :is(h2, h3) { font-size: var(--text-md); }
+  [role="feed"] > article > header :is(h2, h3) a { color: inherit; text-decoration: none; }
+  [role="feed"] > article > header :is(h2, h3) a:hover { text-decoration: underline; }
+  [role="feed"] > article > header > button:last-child { margin-inline-end: calc(-1 * var(--space-2)); }
+  [role="feed"] > article > header p { margin: 0; font-size: var(--text-sm); }
+  [role="feed"] > article > figure { margin: 0; }
+  [role="feed"] > article > figure > :is(img, video) { width: 100%; height: auto; background: var(--color-bg-muted); }
+  [role="feed"] > article > figure > figcaption { margin-block-start: var(--space-3); font-size: var(--text-md); color: var(--color-fg); }
+  /* Pull the actions out by their padding, so the icons line up with the photo. */
+  [role="feed"] > article > footer {
+    display: flex;
+    flex-wrap: wrap;
+    margin: var(--space-2) calc(-1 * var(--space-2)) 0;
+  }
+  [role="feed"] > article > footer button { padding-inline: var(--space-2); }
+  [role="feed"] > article > footer > :last-child { margin-inline-start: auto; }
+
   /* Navigation */
   nav ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
   nav li { margin: 0; }
@@ -863,6 +895,8 @@
     background: transparent;
   }
   :is(button, [role="button"]).ghost:hover { color: var(--color-fg); background: var(--color-bg-muted); }
+
+  :is(button, [role="button"]).ghost[aria-pressed="true"] { color: var(--color-accent); }
 
   :is(button, [role="button"], input[type="submit"]).danger {
     color: var(--white);

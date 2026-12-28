@@ -85,9 +85,36 @@ The menu opens above the content in normal flow. Native `<details>` handles keyb
 | Accordion | `<details><summary>` |
 | Modal | `<dialog>` with optional `<header>` and `<footer>`, opened with `showModal()` |
 | Table that scrolls on phones | `<table>` inside `<figure>` |
+| Photo feed | `role="feed"` around `<article>` posts, each with a `<figure>`. See [Photo feed](#photo-feed). |
 | Highlight | `<mark>` |
 | Keyboard shortcut | `<kbd>` |
 | Muted fine print | `<small>` |
+
+## Photo feed
+
+Put `role="feed"` on the wrapper. Each post is an `<article>` with a header, a `<figure>`, and a footer of actions. Feeds need no classes beyond `.ghost` on the buttons. Put the feed in `<main class="container narrow">` for a comfortable photo width.
+
+```html
+<div role="feed" aria-label="Recent photos">
+  <article tabindex="0" aria-labelledby="post-1">
+    <header>
+      <img src="ada.jpg" width="96" height="96" alt="">
+      <hgroup><h2 id="post-1"><a href="/ada">Ada Lovelace</a></h2><p>Merzouga · <time datetime="2026-12-28T09:10">2 hours ago</time></p></hgroup>
+      <button type="button" class="ghost" aria-label="More options">…</button>
+    </header>
+    <figure>
+      <img src="dunes.jpg" width="1080" height="1350" alt="Red sand dunes under a low sun">
+      <figcaption>Worth the 5 a.m. alarm.</figcaption>
+    </figure>
+    <footer>
+      <button type="button" class="ghost" aria-pressed="true" aria-label="Like, 128 likes">… 128</button>
+      <button type="button" class="ghost" aria-pressed="false" aria-label="Save">…</button>
+    </footer>
+  </article>
+</div>
+```
+
+Photos keep their own proportions. Set `width` and `height` on each one so the page doesn't shift as it loads, and add `loading="lazy"` below the first post. The last action in the footer sits at the far edge. When you load more posts, set `aria-busy="true"` on the feed until they're in place.
 
 ## Custom elements
 
@@ -118,7 +145,7 @@ Use `<button>` or `<a role="button">`. Primary buttons use ink. Use `.secondary`
 | Class | Use |
 | --- | --- |
 | `.secondary` | Outlined action |
-| `.ghost` | Low-emphasis or icon-only action |
+| `.ghost` | Low-emphasis or icon-only action. Add `aria-pressed` for a toggle, and `true` takes the accent. |
 | `.danger` | Destructive action |
 | `.small` | Compact size, combinable with any variant |
 

@@ -34,6 +34,8 @@ Use HTML wherever it has the right meaning. Three unregistered elements cover th
 
 Classes modify existing elements or control layout. For example, `<ul class="grid">` keeps the list and its children intact. The component layer stays limited to three elements and eight classes.
 
+A photo feed hooks onto `role="feed"`, the ARIA role for a scrolling list of posts, instead of a new class. The photo and caption are a `<figure>`. Hooking onto the role leaves an ordinary `<article>` that contains a figure, such as a blog post, unstyled.
+
 Use regular [Phosphor](https://phosphoricons.com/) icons as inline SVG. They inherit text size and color without an icon font or package. Hide decorative SVGs from screen readers and label the control.
 
 ### Typography
