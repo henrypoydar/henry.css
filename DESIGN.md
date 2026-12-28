@@ -183,19 +183,19 @@ Use semantic colors instead of raw ramps. They adapt to dark mode. Every color i
 
 ### Type
 
-Set `--font-sans` to replace Cal Sans and `--font-mono` for code. Cal Sans supports weights 400–700. Leave optical sizing automatic, because it also sets the letter spacing. The body sets `font-kerning: normal`. Pair each `font-size` with its matching `letter-spacing`.
+Set `--font-sans` to replace Cal Sans and `--font-mono` for code. Cal Sans supports weights 400–700. Leave optical sizing automatic, because it also sets the letter spacing. The body sets `font-kerning: normal`.
 
-| Size | Default | Tracking | Value |
-| --- | --- | --- | --- |
-| `--text-xs` | 0.75rem | `--tracking-xs` | `normal` |
-| `--text-sm` | 0.875rem | `--tracking-sm` | `normal` |
-| `--text-md` | 1rem (body) | `--tracking-md` | `normal` |
-| `--text-lg` | 1.125rem | `--tracking-lg` | `normal` |
-| `--text-xl` | 1.25rem | `--tracking-xl` | `normal` |
-| `--text-2xl` | 1.5–1.875rem | `--tracking-2xl` | `normal` |
-| `--text-3xl` | 1.875–2.75rem | `--tracking-3xl` | `normal` |
+| Size | Default |
+| --- | --- |
+| `--text-xs` | 0.75rem |
+| `--text-sm` | 0.875rem |
+| `--text-md` | 1rem (body) |
+| `--text-lg` | 1.125rem |
+| `--text-xl` | 1.25rem |
+| `--text-2xl` | 1.5–1.875rem |
+| `--text-3xl` | 1.875–2.75rem |
 
-The largest two sizes scale fluidly. `--tracking-tight` aliases `--tracking-3xl`. Use `--tracking-caps` (0.04em) for uppercase labels and zero tracking for code. Tables use `font-variant-numeric: tabular-nums` to align numbers.
+The largest two sizes scale fluidly. Don't set `letter-spacing` on text or headings. Use `--tracking-caps` (0.04em) for uppercase labels. Tables use `font-variant-numeric: tabular-nums` to align numbers.
 
 - **Weight** — `--weight-normal` (400), `--weight-medium` (500), `--weight-semibold` (600), `--weight-heading` (650), and `--weight-brand` (700, header title).
 - **Line height** — `--leading-tight` (1.15), `--leading-snug` (1.3), and `--leading-normal` (1.5).

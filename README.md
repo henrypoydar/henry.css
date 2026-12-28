@@ -40,7 +40,7 @@ Use regular [Phosphor](https://phosphoricons.com/) icons as inline SVG. They inh
 
 [Cal Sans 2](https://github.com/calcom/font) gives every platform the same type, with more character than a neutral UI face. The files come from its `cossui` cut, version 2.020. The Latin WOFF2 subsets cover weights 400–700 and optical sizes 8–32. The site preloads the upright face (72 KB). Italic (80 KB) loads on demand. System fonts cover missing characters and the initial render.
 
-Cal Sans sets its own spacing for each optical size, so text and headings use native tracking. Only uppercase labels add letter spacing. The tracking tokens remain so that a project that replaces the font can tune each size.
+Cal Sans sets its own spacing for each optical size, so text and headings use native tracking. Only uppercase labels add letter spacing, so there are no tracking tokens for each size.
 
 Kerning stays on at every size. Form controls inherit letter spacing, tables align digits with tabular figures, and uppercase labels use case-sensitive punctuation. Headings use weight 650. The header brand stands out at 700 in the accent color.
 

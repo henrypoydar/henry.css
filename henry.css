@@ -33,17 +33,8 @@
     --leading-snug: 1.3;
     --leading-normal: 1.5;
 
-    /* Cal Sans sets its own spacing along the optical-size axis, so every size keeps
-       native tracking. Override these if you replace the font. */
-    --tracking-xs: normal;
-    --tracking-sm: normal;
-    --tracking-md: normal;
-    --tracking-lg: normal;
-    --tracking-xl: normal;
-    --tracking-2xl: normal;
-    --tracking-3xl: normal;
+    /* Cal Sans sets its own spacing along the optical-size axis, so only uppercase labels need tracking. */
     --tracking-caps: 0.04em;
-    --tracking-tight: var(--tracking-3xl); /* Alias from 1.2 */
 
     --weight-normal: 400;
     --weight-medium: 500;
@@ -294,7 +285,6 @@
     font-kerning: normal;
     font-size: var(--text-md);
     line-height: var(--leading-normal);
-    letter-spacing: var(--tracking-md);
     color: var(--color-fg);
     background: var(--color-bg);
     -webkit-font-smoothing: antialiased;
@@ -351,7 +341,6 @@
   body > header :is(h1, h2, p) {
     margin: 0;
     font-size: var(--text-md);
-    letter-spacing: var(--tracking-md);
     font-weight: var(--weight-brand);
     line-height: inherit;
     color: var(--color-accent);
@@ -364,7 +353,6 @@
   body > footer {
     padding: var(--space-6) var(--gutter);
     font-size: var(--text-sm);
-    letter-spacing: var(--tracking-sm);
     color: var(--color-fg-muted);
     border-block-start: 1px solid var(--color-border);
   }
@@ -392,20 +380,20 @@
     line-height: var(--leading-snug);
     margin-block: var(--space-8) var(--space-3);
   }
-  h1 { font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-2xl); }
-  h2 { font-size: var(--text-xl); letter-spacing: var(--tracking-xl); }
-  h3 { font-size: var(--text-lg); letter-spacing: var(--tracking-lg); }
-  h4 { font-size: var(--text-md); letter-spacing: var(--tracking-md); }
-  h5 { font-size: var(--text-sm); letter-spacing: var(--tracking-sm); }
+  h1 { font-size: var(--text-2xl); line-height: var(--leading-tight); }
+  h2 { font-size: var(--text-xl); }
+  h3 { font-size: var(--text-lg); }
+  h4 { font-size: var(--text-md); }
+  h5 { font-size: var(--text-sm); }
   h6 { font-size: var(--text-xs); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: var(--tracking-caps); font-feature-settings: "case"; }
 
   :is(h1, h2, h3, h4, h5, h6):first-child { margin-block-start: 0; }
 
   /* Page title with a tagline. Use for heroes and page headers. */
   hgroup { margin-block-end: var(--space-8); }
-  hgroup h1 { font-size: var(--text-3xl); letter-spacing: var(--tracking-3xl); margin: 0; }
+  hgroup h1 { font-size: var(--text-3xl); margin: 0; }
   hgroup :is(h2, h3) { margin: 0; }
-  hgroup p { margin-block: var(--space-3) 0; font-size: var(--text-lg); letter-spacing: var(--tracking-lg); color: var(--color-fg-muted); }
+  hgroup p { margin-block: var(--space-3) 0; font-size: var(--text-lg); color: var(--color-fg-muted); }
   :is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6) { margin-block-start: 0; }
 
   /* Flow */
@@ -428,7 +416,7 @@
   a:hover { color: var(--color-accent-hover); text-decoration-color: currentColor; }
 
   strong, b { font-weight: var(--weight-semibold); }
-  small { font-size: var(--text-sm); letter-spacing: var(--tracking-sm); color: var(--color-fg-muted); }
+  small { font-size: var(--text-sm); color: var(--color-fg-muted); }
   abbr[title] { text-decoration: underline dotted; text-underline-offset: 0.15em; cursor: help; }
   mark { background: var(--color-warning-subtle); color: inherit; padding: 0 0.2em; border-radius: var(--radius-sm); }
 
@@ -486,7 +474,7 @@
     border-inline-start: 3px solid var(--color-border-strong);
     color: var(--color-fg-muted);
   }
-  blockquote cite { display: block; margin-block-start: var(--space-2); font-size: var(--text-sm); letter-spacing: var(--tracking-sm); font-style: normal; }
+  blockquote cite { display: block; margin-block-start: var(--space-2); font-size: var(--text-sm); font-style: normal; }
 
   hr {
     border: 0;
@@ -495,7 +483,7 @@
   }
 
   figure { overflow-x: auto; }
-  figcaption { margin-block-start: var(--space-2); font-size: var(--text-sm); letter-spacing: var(--tracking-sm); color: var(--color-fg-muted); }
+  figcaption { margin-block-start: var(--space-2); font-size: var(--text-sm); color: var(--color-fg-muted); }
   img, video { border-radius: var(--radius-lg); }
 
   /* Navigation */
@@ -504,7 +492,6 @@
   nav a {
     color: var(--color-fg-muted);
     font-size: var(--text-sm);
-    letter-spacing: var(--tracking-sm);
     font-weight: var(--weight-medium);
     text-decoration: none;
   }
@@ -548,7 +535,6 @@
   table {
     width: 100%;
     font-size: var(--text-sm);
-    letter-spacing: var(--tracking-sm);
     font-variant-numeric: tabular-nums;
     text-align: start;
   }
@@ -580,7 +566,6 @@
   label {
     display: block;
     font-size: var(--text-sm);
-    letter-spacing: var(--tracking-sm);
     font-weight: var(--weight-medium);
     margin-block-end: var(--space-1);
   }
@@ -589,7 +574,6 @@
     align-items: center;
     gap: var(--space-2);
     font-size: var(--text-md);
-    letter-spacing: var(--tracking-md);
     font-weight: var(--weight-normal);
     margin-block-end: var(--space-2);
   }
@@ -659,7 +643,7 @@
   input[type="checkbox"][role="switch"]:checked { background: var(--color-accent); }
   input[type="checkbox"][role="switch"]:checked::before { translate: 1rem 0; }
 
-  input[type="file"] { font-size: var(--text-sm); letter-spacing: var(--tracking-sm); margin-block-end: var(--space-4); }
+  input[type="file"] { font-size: var(--text-sm); margin-block-end: var(--space-4); }
   ::file-selector-button {
     margin-inline-end: var(--space-3);
     padding: var(--space-1) var(--space-3);
@@ -694,7 +678,6 @@
   fieldset { border: 0; padding: 0; min-width: 0; }
   legend {
     font-size: var(--text-sm);
-    letter-spacing: var(--tracking-sm);
     font-weight: var(--weight-medium);
     padding: 0;
     margin-block-end: var(--space-2);
@@ -709,7 +692,6 @@
     gap: var(--space-2);
     padding: var(--space-2) var(--space-4);
     font-size: var(--text-sm);
-    letter-spacing: var(--tracking-sm);
     font-weight: var(--weight-medium);
     line-height: 1.25;
     color: var(--color-fg-on-emphasis);
@@ -790,7 +772,6 @@
     padding: var(--space-2) var(--space-3);
     gap: var(--space-2);
     font-size: var(--text-sm);
-    letter-spacing: var(--tracking-sm);
     border-radius: var(--radius-md);
   }
   body > header > details:has(> nav) > summary::after { content: none; }
@@ -811,7 +792,6 @@
   body > header > details > nav h3 {
     margin: var(--space-4) var(--space-3) var(--space-2);
     font-size: var(--text-xs);
-    letter-spacing: var(--tracking-xs);
     color: var(--color-fg-muted);
   }
   @media (width < 48rem) {
@@ -852,8 +832,8 @@
   }
   dialog::backdrop { background: oklch(0% 0 0 / 0.4); }
   dialog > header { margin-block-end: var(--space-4); }
-  dialog > header :is(h1, h2, h3) { margin: 0; font-size: var(--text-lg); letter-spacing: var(--tracking-lg); }
-  dialog > header p { margin: 0; color: var(--color-fg-muted); font-size: var(--text-sm); letter-spacing: var(--tracking-sm); }
+  dialog > header :is(h1, h2, h3) { margin: 0; font-size: var(--text-lg); }
+  dialog > header p { margin: 0; color: var(--color-fg-muted); font-size: var(--text-sm); }
   dialog > footer {
     display: flex;
     flex-wrap: wrap;
@@ -893,7 +873,6 @@
   :is(button, [role="button"]).small {
     padding: var(--space-1) var(--space-3);
     font-size: var(--text-xs);
-    letter-spacing: var(--tracking-xs);
   }
 
   /* Badge: an inline status label */
@@ -902,7 +881,6 @@
     align-items: center;
     padding: 0.125em 0.5em;
     font-size: var(--text-xs);
-    letter-spacing: var(--tracking-xs);
     font-weight: var(--weight-medium);
     line-height: 1.5;
     color: var(--color-fg-muted);
@@ -939,9 +917,9 @@
     margin-block-end: var(--space-4);
   }
   ui-card > header { margin-block-end: var(--space-3); }
-  ui-card > header :is(h1, h2, h3, h4) { margin: 0; font-size: var(--text-lg); letter-spacing: var(--tracking-lg); }
-  ui-card > header p { margin: 0; color: var(--color-fg-muted); font-size: var(--text-sm); letter-spacing: var(--tracking-sm); }
-  ui-card > footer { margin-block-start: var(--space-4); font-size: var(--text-sm); letter-spacing: var(--tracking-sm); color: var(--color-fg-muted); }
+  ui-card > header :is(h1, h2, h3, h4) { margin: 0; font-size: var(--text-lg); }
+  ui-card > header p { margin: 0; color: var(--color-fg-muted); font-size: var(--text-sm); }
+  ui-card > footer { margin-block-start: var(--space-4); font-size: var(--text-sm); color: var(--color-fg-muted); }
 
   /* Toast: a floating status message */
   ui-toast {
@@ -953,7 +931,6 @@
     max-width: min(24rem, calc(100% - 2 * var(--space-6)));
     padding: var(--space-3) var(--space-4);
     font-size: var(--text-sm);
-    letter-spacing: var(--tracking-sm);
     color: var(--color-fg-on-emphasis);
     background: var(--color-bg-emphasis);
     border-radius: var(--radius-lg);
@@ -969,7 +946,7 @@
     background: var(--color-bg-subtle);
     border-radius: var(--radius-lg);
   }
-  ui-empty :is(h2, h3) { margin: 0 0 var(--space-2); font-size: var(--text-lg); letter-spacing: var(--tracking-lg); }
+  ui-empty :is(h2, h3) { margin: 0 0 var(--space-2); font-size: var(--text-lg); }
   ui-empty p { color: var(--color-fg-muted); max-width: 32rem; margin-inline: auto; }
   ui-empty p:last-child { margin-block-start: var(--space-4); }
 }
