@@ -19,12 +19,12 @@ Add these tags to `<head>`.
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/henrypoydar/henry.css@latest/henry.css">
 ```
 
-Replace `@latest` with an exact tag to pin a release. To self-host, put `inter.woff2` and `inter-italic.woff2` in a `fonts/` directory next to `henry.css`.
+Replace `@latest` with an exact tag to pin a release. To self-host, put `cal-sans.woff2` and `cal-sans-italic.woff2` in a `fonts/` directory next to `henry.css`.
 
-Italic loads only when used. To start the upright download (105 KB) sooner, preload it before the stylesheet. Match the font URL and version exactly. Keep `crossorigin` even for local fonts.
+Italic loads only when used. To start the upright download (72 KB) sooner, preload it before the stylesheet. Match the font URL and version exactly. Keep `crossorigin` even for local fonts.
 
 ```html
-<link rel="preload" href="https://cdn.jsdelivr.net/gh/henrypoydar/henry.css@latest/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/henrypoydar/henry.css@latest/fonts/cal-sans.woff2" as="font" type="font/woff2" crossorigin>
 ```
 
 The theme follows the OS. Override it with `data-theme="light"` or `data-theme="dark"` on `<html>`.
@@ -183,21 +183,21 @@ Use semantic colors instead of raw ramps. They adapt to dark mode. Every color i
 
 ### Type
 
-Set `--font-sans` to replace Inter and `--font-mono` for code. Leave optical sizing automatic. The body sets `font-kerning: normal`. Pair each `font-size` with its matching `letter-spacing`.
+Set `--font-sans` to replace Cal Sans and `--font-mono` for code. Cal Sans supports weights 400–700. Leave optical sizing automatic, because it also sets the letter spacing. The body sets `font-kerning: normal`. Pair each `font-size` with its matching `letter-spacing`.
 
 | Size | Default | Tracking | Value |
 | --- | --- | --- | --- |
 | `--text-xs` | 0.75rem | `--tracking-xs` | `normal` |
-| `--text-sm` | 0.875rem | `--tracking-sm` | -0.006em |
-| `--text-md` | 1rem (body) | `--tracking-md` | -0.008em |
-| `--text-lg` | 1.125rem | `--tracking-lg` | -0.009em |
-| `--text-xl` | 1.25rem | `--tracking-xl` | -0.012em |
-| `--text-2xl` | 1.5–1.875rem | `--tracking-2xl` | -0.012em |
-| `--text-3xl` | 1.875–2.75rem | `--tracking-3xl` | -0.012em |
+| `--text-sm` | 0.875rem | `--tracking-sm` | `normal` |
+| `--text-md` | 1rem (body) | `--tracking-md` | `normal` |
+| `--text-lg` | 1.125rem | `--tracking-lg` | `normal` |
+| `--text-xl` | 1.25rem | `--tracking-xl` | `normal` |
+| `--text-2xl` | 1.5–1.875rem | `--tracking-2xl` | `normal` |
+| `--text-3xl` | 1.875–2.75rem | `--tracking-3xl` | `normal` |
 
 The largest two sizes scale fluidly. `--tracking-tight` aliases `--tracking-3xl`. Use `--tracking-caps` (0.04em) for uppercase labels and zero tracking for code. Tables use `font-variant-numeric: tabular-nums` to align numbers.
 
-- **Weight** — `--weight-normal` (400), `--weight-medium` (500), `--weight-semibold` (600), `--weight-heading` (650), and `--weight-brand` (850, header title).
+- **Weight** — `--weight-normal` (400), `--weight-medium` (500), `--weight-semibold` (600), `--weight-heading` (650), and `--weight-brand` (700, header title).
 - **Line height** — `--leading-tight` (1.15), `--leading-snug` (1.3), and `--leading-normal` (1.5).
 
 ### Spacing and surfaces

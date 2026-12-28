@@ -9,8 +9,9 @@ This repo is henry.css, a classless design system. It has no build step, no pack
 - The site is served by Cloudflare Pages at https://css.henrypoydar.com/. Cloudflare deploys the repo root as is, with no build command.
 - `index.html` at the root is the intro page. Keep it in step with the intro in `README.md`.
 - `reference/` holds the reference pages: variables, elements, components, and layouts.
-- `fonts/` holds two sets of font files, each with its OFL license.
-  - `inter.woff2` and `inter-italic.woff2` are part of the product. `henry.css` loads them by relative URL as the base font on every platform, so they must stay next to it. They're `InterVariable.ttf` and `InterVariable-Italic.ttf` from the rsms/inter 4.1 release, not Google Fonts. To rebuild them, subset with `pyftsubset --unicodes=<the unicode-range in henry.css> --layout-features='*' --flavor=woff2`. Keep the full weight axis, 100 to 900, and the optical-size axis, because the tracking tokens assume it.
+- `fonts/` holds three sets of font files, each with its OFL license.
+  - `cal-sans.woff2` and `cal-sans-italic.woff2` are part of the product. `henry.css` loads them by relative URL as the base font on every platform, so they must stay next to it. They're `CalSansVF.ttf` and `CalSansVF-Italic.ttf` version 2.020 from `fonts/calsans-cossui` in the `calcom/font` repo. To rebuild them, pin two axes with `fonttools varLib.instancer <font> YTAS=720 SHRP=0`, then subset with `pyftsubset --unicodes=<the unicode-range in henry.css> --layout-features='*' --flavor=woff2`. Keep the weight, `GEOM`, and optical-size axes. The tracking tokens are `normal` because the optical-size axis sets the spacing.
+  - `inter.woff2` and `inter-italic.woff2` were the base font through 1.7. `henry.css` no longer loads them. They stay so that projects that preload `inter.woff2` from `@latest` don't get a 404. Remove them in the next major version.
   - `henrys-hand-wordmark.woff2` is the site's wordmark font, Henry's Hand SemiBold subset to the letters in "henry.css". It's site chrome only, never part of `henry.css`. If the wordmark text changes, re-subset from the `henrypoydar/henrys-hand` repo.
 - `bin/snap` renders a page with headless Chrome at phone, tablet, laptop, desktop, and dark.
 - `README.md` explains the project and records design decisions.
